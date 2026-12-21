@@ -1,80 +1,46 @@
-# FWD: matriz de habilidades tipo Fallout — concepto
+# Habilidades por operación: el concepto
 
-Idea de Jorge, 21 dic 2026. En junta se mencionó Pokémon/Pokédex; el encuadre útil es Fallout: no coleccionar empleados, sino ver atributos, habilidades por operación y asignar a cada quien donde más rinde la línea.
+## Qué queremos ver
 
-## Principio
+Qué sabe hacer cada empleado en cada operación de la línea, y qué tan bien lo hace. No de memoria ni por apreciación del supervisor: con lo que la propia producción ya demuestra día a día en FWD.
 
-La habilidad no es un número de velocidad. Es, por empleado y operación:
+Hoy ese conocimiento vive en la cabeza de los líderes. Si falta alguien, mover gente entre operaciones es adivinar. Queremos verlo de un vistazo.
 
-**certificación (puede hacerlo) × desempeño demostrado (qué tan bien) × confianza (con cuánta evidencia y qué tan reciente)**
+## Para qué
 
-La certificación y la seguridad son compuertas: nadie sube de nivel por rápido si no está certificado o si su calidad cae.
+- Hacer mejores movimientos entre operaciones cuando falta alguien o cambia el plan.
+- Poner a quien tiene mejor habilidad donde más rinde la línea, sobre todo en el cuello de botella.
+- Subir la productividad sin pedir más gente: la misma plantilla, mejor asignada.
+- Saber a quién entrenar en qué, antes de que una operación dependa de una sola persona.
 
-## Ficha del empleado (la vista Fallout)
+## Fallout Shelter, no Pokédex
 
-Atributos derivados de datos de FWD, no de apreciación:
+En la junta se mencionó la Pokédex, pero esto no es coleccionar empleados. Es como Fallout Shelter: cada persona tiene atributos, tú la asignas a la estación donde esos atributos rinden, y si la pones en el trabajo equivocado, produce mal. La Pokédex cataloga; Fallout asigna. Lo nuestro es asignar.
 
-- **Velocidad**: tiempo real contra tiempo estándar de esa operación y producto.
-- **Calidad**: piezas buenas a la primera (FPY), scrap y retrabajo atribuibles.
-- **Consistencia**: variación entre turnos; un promedio bueno con días malos no es lo mismo que estable.
-- **Polivalencia**: cuántas operaciones domina a nivel autónomo o más.
-- **Recencia**: cuándo fue la última vez que corrió cada operación; la habilidad se oxida.
-- **Mentoría**: nivel entrenador, solo si alguien lo certificó como tal, no se infiere de velocidad.
+## La base: ILUO de Toyota
 
-Perks (etiquetas que salen solas de los datos): «cuello de botella seguro», «único experto en X» (riesgo de cobertura), «listo para entrenar en Y», «habilidad oxidada en Z».
+No estamos inventando nada. Es la matriz de habilidades ILUO del Sistema de Producción Toyota, la herramienta Lean de toda la vida para ver quién domina qué operación. La diferencia es que la clásica se pinta a mano en una hoja y ahí se queda; la nuestra se alimentaría de los datos reales de FWD, así que refleja lo que la gente demuestra hoy, no lo que firmó hace meses.
 
-## Niveles por operación
+## Los niveles, en lenguaje llano
 
-0. Sin exposición
-1. En entrenamiento (con supervisión)
-2. Competente con supervisión
-3. Autónomo
-4. Experto / puede entrenar
+Cada empleado tiene un nivel por operación:
 
-El nivel lo fija certificación + evidencia; el puntaje 0–100 dentro del nivel ordena a los de igual nivel.
+- **I — Está aprendiendo.** Conoce la operación, trabaja con supervisión constante.
+- **L — Ya la hace con apoyo.** Ejecuta bien, pero todavía necesita que alguien le eche un ojo.
+- **U — Autónomo.** La corre solo, con calidad y en tiempo, y resuelve lo rutinario.
+- **O — Experto.** Además de dominarla, puede entrenar a otros.
 
-## Puntaje sin trampas
+Y dos reglas que no se negocian: nadie sube de nivel solo por rápido si su calidad cae, y una habilidad que lleva meses sin usarse se oxida, así que también importa cuándo fue la última vez que alguien corrió cada operación.
 
-- Normalizar por producto/receta: comparar contra el estándar de esa corrida, no contra quien agarró el producto fácil.
-- Tope a la velocidad: correr 30% arriba del estándar no suma más que 15%; si suma, incentiva saltarse pasos.
-- Calidad pesa más que velocidad y puede vetar: FPY bajo congela el nivel aunque sea el más rápido.
-- Muestra chica, puntaje tímido: con pocas corridas el puntaje se acerca al promedio del grupo (shrinkage) y se muestra la confianza («82, confianza baja, 3 corridas»).
-- Decaimiento por recencia: meses sin correr una operación bajan confianza, no borran el historial.
-- Paros no atribuibles (falta de material, falla de máquina) fuera del cálculo; si FWD no distingue causa de paro, ese es el primer dato a pedir.
+## Qué se vería en pantalla
 
-## La vista que importa: asignación de línea
-
-No «poner al mejor en todo», eso deja huecos. El tablero de línea simula movimientos y estima piezas buenas por hora de la línea completa:
-
-- Prioriza el cuello de botella: ahí va el experto; en operaciones con holgura puede ir quien está entrenando.
-- Muestra riesgo de cobertura: operaciones con un solo nivel 3+ en el turno.
-- Sugiere rotación para entrenar sin perder producción: «si mueves a A a la operación 4, la línea baja 2% hoy, pero en 3 semanas tienes segundo experto».
-- Respeta restricciones (ergonomía, certificaciones vencidas) sin exponer el motivo en pantalla.
-- Escenario «faltó alguien»: reasignación sugerida en un clic.
-
-## Vistas
-
-1. **Ficha** por empleado (atributos, mejores operaciones, perks, última corrida).
-2. **Matriz** empleado × operación con color por nivel y confianza.
-3. **Tablero de línea** con simulación de movimientos.
-4. **Cobertura**: dónde la línea depende de una sola persona.
-5. **Ruta de entrenamiento**: siguiente habilidad recomendada por persona y quién puede entrenarla.
-
-## MVP según lo que FWD ya registre
-
-- Si FWD sabe operador por operación y piezas buenas/scrap: MVP directo con ficha + matriz en una línea piloto.
-- Si solo sabe estación, no operador: fase cero es escaneo de gafete al entrar a la estación; sin eso, todo puntaje es ficción.
-- Si no hay tiempos estándar por producto: arrancar solo con niveles de certificación + FPY, y velocidad relativa contra la mediana de la operación.
+1. **Ficha por empleado.** Sus mejores operaciones, su nivel en cada una y cuándo las corrió por última vez. Como la ficha de un Dweller.
+2. **Matriz.** Empleados contra operaciones, con color por nivel. De un vistazo: quién puede cubrir qué.
+3. **Tablero de línea.** Mueves a alguien de operación y ves el efecto en la línea completa, no solo en su estación. Poner al mejor en todo deja huecos en otro lado; el tablero lo muestra antes de hacerlo en piso.
+4. **Cobertura.** Dónde la línea depende de una sola persona. Si esa persona falta mañana, ahí se cae la producción; eso hay que verlo hoy, no mañana.
 
 ## Cuidados
 
-- Uso inicial: asignación y entrenamiento, no disciplina ni ranking público. Si la gente siente que es castigo, empieza a jugarle al sistema (elegir producto fácil, esconder scrap).
-- Nada de tabla de «peores». La ficha es del empleado y su líder; la matriz, de planeación.
-- Validar contra la realidad: que los líderes revisen si el nivel calculado cuadra con lo que ven en piso antes de usarlo para mover gente.
+Esto es para asignar y entrenar, no para castigar. Nada de ranking público ni tabla de «los peores»: si la gente siente que es vigilancia, empieza a jugarle al sistema y los datos dejan de servir. La ficha es del empleado y su líder; la matriz, de quien planea la línea.
 
-## Preguntas que definen el diseño
-
-1. ¿FWD registra operador por operación (login/gafete) o solo estación?
-2. ¿Registra piezas buenas, scrap y retrabajo por operación y operador?
-3. ¿Hay tiempos estándar por producto, y causas de paro?
-4. ¿Ya existen niveles de certificación definidos, o se crean?
+Y antes de mover gente con esto, los líderes validan que el nivel que muestra la pantalla cuadra con lo que ven en piso. La herramienta propone; el líder decide.
